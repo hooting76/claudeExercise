@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오운완 · 5종 서킷 운동 기록</title>
+<meta name="claude:search" content="푸쉬업, 스쿼트, 레그레이즈, 마운틴 클라이머, 플랭크 5가지를 1세트로 묶은 서킷 운동 기록 앱입니다. 운동별 자세 애니메이션을 보고, 횟수나 시간을 입력하면 소모 칼로리가 계산되며, 날짜별 운동 기록을 볼 수 있습니다. 홈트레이닝 트래커 같은 모습입니다.">
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--fg:#17211b;--mut:#66726b;--acc:#1f7a4d;--acc2:#e8f3ec;--line:#dde3dd;--hot:#e4572e;--fig:#17211b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211c;--fg:#e8efe9;--mut:#93a39a;--acc:#4fd18b;--acc2:#1f3328;--line:#2a372f;--hot:#ff8059;--fig:#e8efe9}}
+:root[data-theme="dark"]{--bg:#101613;--card:#18211c;--fg:#e8efe9;--mut:#93a39a;--acc:#4fd18b;--acc2:#1f3328;--line:#2a372f;--hot:#ff8059;--fig:#e8efe9}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:1.5rem;margin:8px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--mut);font-size:.9rem;margin:0 0 14px}
+nav{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:12px;margin-bottom:14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-weight:600;padding:10px;border-radius:9px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.w{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:.9rem}
+.w input{width:72px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.big{font-size:2rem;font-weight:800;color:var(--hot);letter-spacing:-.03em}
+.ex h2{margin:0;font-size:1.1rem}
+.ex .goal{color:var(--mut);font-size:.85rem}
+.fig{background:var(--acc2);border-radius:12px;margin:10px 0 8px;display:block;width:100%;height:auto}
+.fig *{stroke:var(--fig)}
+.fig .head{fill:var(--fig)}
+.fig .gr{stroke:var(--mut);stroke-width:2}
+.fig .guide{stroke:var(--hot);stroke-dasharray:5 5;stroke-width:1.5;fill:none}
+.fig polyline{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.pa{animation:pa 2.4s ease-in-out infinite}.pb{animation:pb 2.4s ease-in-out infinite}
+@keyframes pa{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+@keyframes pb{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pa,.pb{animation:none}.pb{opacity:0}}
+.tips{margin:0 0 10px;padding-left:18px;color:var(--mut);font-size:.88rem}
+.ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctl button,.btn{font:inherit;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:9px 12px;cursor:pointer;min-width:44px}
+.ctl button:active,.btn:active{transform:scale(.96)}
+.ctl .full{background:var(--acc2);color:var(--acc);border-color:transparent}
+.val{margin-left:auto;text-align:right}
+.val b{font-size:1.5rem}
+.val small{display:block;color:var(--hot);font-weight:700}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+.save{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:6}
+.save div{max-width:760px;margin:0 auto}
+.save .btn{width:100%;background:var(--acc);color:var(--bg);border:0;font-size:1rem;padding:14px}
+.day h3{margin:0;font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.day h3 span{color:var(--hot)}
+.ses{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:.9rem}
+.ses .row{display:flex;justify-content:space-between;gap:8px;color:var(--mut)}
+.ses ul{margin:4px 0 0;padding-left:18px}
+.del{border:0;background:none;color:var(--mut);cursor:pointer;font:inherit;text-decoration:underline}
+.empty{text-align:center;color:var(--mut);padding:32px 8px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:1.25rem}.sum small{color:var(--mut)}
+.chart{display:flex;gap:8px;height:150px;align-items:stretch}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.bw{flex:1;width:100%;display:flex;align-items:flex-end;background:var(--acc2);border-radius:8px;overflow:hidden}
+.bw i{display:block;width:100%;background:var(--acc);border-radius:8px 8px 0 0;transition:height .3s}
+.col.today .bw i{background:var(--hot)}
+.col .n{font-size:.72rem;color:var(--mut);height:1em}
+.col .l{font-size:.8rem;color:var(--mut)}
+.col.today .l{color:var(--fg);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:20px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>5종 서킷 운동</h1>
+<p class="sub">끝까지 못 채워도 괜찮아요. 한 만큼만 기록하세요.</p>
+<nav role="tablist"><button role="tab" id="t1" aria-selected="true">오늘 운동</button><button role="tab" id="t2" aria-selected="false">기록</button></nav>
+
+<section id="v1">
+ <div class="card top"><div><div class="sub" style="margin:0">이번 세트 소모 칼로리</div><div class="big"><span id="tot">0</span> kcal</div></div>
+ <label class="w">체중 <input id="wt" type="number" min="30" max="200" value="70" inputmode="numeric"> kg</label></div>
+ <div id="list"></div>
+</section>
+
+<section id="v2" hidden>
+ <div class="sum"><div><b id="sd">0</b><small>운동한 날</small></div><div><b id="ss">0</b><small>완료 세트</small></div><div><b id="sk">0</b><small>총 kcal</small></div></div>
+ <div class="card" id="wk"></div>
+ <div id="hist"></div>
+</section>
+</main>
+<div class="save" id="savebar"><div><button class="btn" id="save">이번 세트 기록 저장</button></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+const EX=[
+{id:'pushup',n:'푸쉬업',goal:20,u:'개',k:.4,tips:['손은 어깨보다 조금 넓게, 몸은 머리부터 발끝까지 일직선','가슴이 바닥에 가까워질 때까지 내려가기','엉덩이가 처지거나 솟지 않게 복부에 힘 주기'],
+ pose:[[{l:[[52,64,52,81,52,98],[52,64,105,81,160,98]],h:[38,57]}],[{l:[[52,90,70,93,52,98],[52,90,105,94,160,98]],h:[38,83]}]]},
+{id:'squat',n:'스쿼트',goal:30,u:'개',k:.32,tips:['발은 어깨너비, 무릎은 발끝 방향으로','엉덩이를 뒤로 빼며 앉고 허벅지가 바닥과 평행할 때까지','허리는 곧게, 발뒤꿈치로 바닥을 밀며 일어나기'],
+ pose:[[{l:[[100,32,100,64,102,86,100,108],[100,32,126,36]],h:[100,17]}],[{l:[[86,54,76,84,112,86,100,108],[86,54,116,52]],h:[84,40]}]]},
+{id:'legraise',n:'레그레이즈',goal:25,u:'개',k:.25,tips:['누워서 손은 엉덩이 옆 바닥, 허리는 바닥에 붙이기','다리를 쭉 펴서 90도까지 천천히 올리기','내릴 때 바닥에 닿기 직전에 멈추고 반동 쓰지 않기'],
+ pose:[[{l:[[40,96,100,96,100,38]],h:[28,92]}],[{l:[[40,96,100,96,166,88]],h:[28,92]}]]},
+{id:'climber',n:'마운틴 클라이머',goal:40,u:'개',k:.25,tips:['어깨 아래 손, 머리부터 발끝까지 일직선 유지','무릎을 가슴 쪽으로 빠르게 번갈아 당기기','엉덩이가 위로 솟지 않게 코어에 힘 주기'],
+ pose:[[{l:[[54,98,54,60,108,76,162,98],[108,76,84,86,96,98]],h:[42,52]}],[{l:[[54,98,54,60,108,76,96,98],[108,76,162,98]],h:[42,52]},{l:[[108,76,84,86,96,98]],h:null,skip:1}]]},
+{id:'plank',n:'플랭크',goal:60,u:'초',k:.1,time:1,tips:['팔꿈치는 어깨 바로 아래, 팔뚝은 바닥에','머리부터 발끝까지 일직선 (빨간 점선)','엉덩이 처짐·솟음 없이 복부와 엉덩이에 힘 주기'],
+ pose:[[{l:[[50,98,80,98],[50,98,50,72,110,84,170,98]],h:[37,66]}]],guide:1}
+];
+const KEY='workout.v1',WK='workout.w';
+let cnt={},tm=null,tmId=null,hist=[],tab=1;
+const $=s=>document.querySelector(s);
+function ld(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+hist=ld(KEY,[]);$('#wt').value=ld(WK,70);
+const W=()=>Math.max(30,+$('#wt').value||70);
+const kc=(e,n)=>n*e.k*W()/70;
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+function fig(e){
+ let g=e.pose.map((p,i)=>`<g class="${e.pose.length>1?(i?'pb':'pa'):''}">`+p.map(o=>o.l.map(a=>`<polyline points="${a.join(' ')}"/>`).join('')+(o.h?`<circle class="head" cx="${o.h[0]}" cy="${o.h[1]}" r="9"/>`:'')).join('')+'</g>').join('');
+ const gr=e.id==='squat'?'':'<line class="gr" x1="10" y1="102" x2="190" y2="102"/>';
+ const gd=e.guide?'<line class="guide" x1="30" y1="62" x2="180" y2="98"/>':'';
+ const lab=e.pose.length>1?'(두 동작이 번갈아 나옵니다)':'(자세 유지)';
+ return `<svg class="fig" viewBox="0 0 200 120" role="img" aria-label="${e.n} 자세 ${lab}">${gr}${g}${gd}</svg>`;
+}
+function build(){
+ $('#list').innerHTML=EX.map(e=>{cnt[e.id]=0;return `<article class="card ex" id="c-${e.id}">
+ <h2>${e.n} <span class="goal">목표 ${e.goal}${e.u}</span></h2>${fig(e)}
+ <ul class="tips">${e.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+ <div class="ctl">${e.time?`<button data-a="tm" class="full" id="tb">▶ 시작</button><button data-a="-5">-5</button><button data-a="+5">+5</button>`:`<button data-a="-1">-1</button><button data-a="+1">+1</button><button data-a="+5">+5</button>`}<button data-a="full" class="full">목표 달성</button><button data-a="0">초기화</button>
+ <div class="val"><b id="v-${e.id}">0</b>${e.u}<small id="k-${e.id}">0.0 kcal</small></div></div>
+ <div class="bar"><i id="b-${e.id}"></i></div></article>`}).join('');
+ $('#list').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const id=b.closest('.ex').id.slice(2),e=EX.find(x=>x.id===id),a=b.dataset.a;
+  if(a==='tm')return toggle(e);
+  if(a==='full')cnt[id]=e.goal;else if(a==='0'){cnt[id]=0;if(tmId===id)stop()}else cnt[id]=Math.max(0,cnt[id]+parseInt(a));
+  upd()};
+}
+function toggle(e){if(tmId===e.id)return stop();stop();tmId=e.id;$('#tb').textContent='■ 정지';tm=setInterval(()=>{cnt[e.id]++;upd()},1000)}
+function stop(){clearInterval(tm);tm=null;tmId=null;const b=$('#tb');if(b)b.textContent='▶ 시작'}
+function upd(){let t=0;EX.forEach(e=>{const n=cnt[e.id];$('#v-'+e.id).textContent=n;const k=kc(e,n);t+=k;$('#k-'+e.id).textContent=f1(k)+' kcal';$('#b-'+e.id).style.width=Math.min(100,n/e.goal*100)+'%'});$('#tot').textContent=f1(t)}
+$('#wt').oninput=()=>{sv(WK,W());upd();rh()};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
+$('#save').onclick=()=>{
+ stop();const items=EX.filter(e=>cnt[e.id]>0).map(e=>({id:e.id,n:cnt[e.id]}));
+ if(!items.length)return toast('기록할 운동이 없어요');
+ const d=new Date();const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ hist.unshift({ts:d.getTime(),date:ds,w:W(),items,k:items.reduce((s,i)=>s+kc(EX.find(e=>e.id===i.id),i.n),0)});
+ sv(KEY,hist);EX.forEach(e=>cnt[e.id]=0);upd();rh();toast('저장했어요! 기록 탭에서 확인하세요');
+};
+function rh(){
+ const days={};hist.forEach(h=>(days[h.date]=days[h.date]||[]).push(h));
+ const ds=Object.keys(days).sort().reverse();
+ $('#sd').textContent=ds.length;$('#ss').textContent=hist.length;$('#sk').textContent=Math.round(hist.reduce((s,h)=>s+h.k,0));
+ const wd=['일','월','화','수','목','금','토'];wk(wd);
+ $('#hist').innerHTML=ds.length?ds.map(d=>{const a=days[d],dt=new Date(d+'T00:00:00');
+  const tk=a.reduce((s,h)=>s+h.k,0),tot={};a.forEach(h=>h.items.forEach(i=>tot[i.id]=(tot[i.id]||0)+i.n));
+  return `<article class="card day"><h3>${dt.getMonth()+1}월 ${dt.getDate()}일 (${wd[dt.getDay()]})<span>${f1(tk)} kcal</span></h3>
+  <div class="sub" style="margin:4px 0 0">하루 합계: ${EX.filter(e=>tot[e.id]).map(e=>e.n+' '+tot[e.id]+e.u).join(', ')}</div>
+  ${a.map(h=>{const t=new Date(h.ts);return `<div class="ses"><div class="row"><span>${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')} 세트 · ${f1(h.k)} kcal</span><button class="del" data-ts="${h.ts}">삭제</button></div>
+  <ul>${h.items.map(i=>{const e=EX.find(x=>x.id===i.id);return `<li>${e.n} ${i.n}${e.u} / ${e.goal}${e.u} (${f1(i.n*e.k*h.w/70)} kcal)</li>`}).join('')}</ul></div>`}).join('')}</article>`}).join('')
+ :'<div class="empty">아직 기록이 없어요.<br>오늘 운동 탭에서 첫 세트를 저장해 보세요.</div>';
+}
+function wk(wd){
+ const now=new Date(),days=[];
+ for(let i=6;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');days.push({l:wd[d.getDay()],k:hist.filter(h=>h.date===s).reduce((a,h)=>a+h.k,0),t:i===0})}
+ const mx=Math.max(1,...days.map(d=>d.k)),tot=days.reduce((a,d)=>a+d.k,0),act=days.filter(d=>d.k>0).length;
+ $('#wk').innerHTML=`<h3 style="margin:0 0 2px;font-size:1.05rem">최근 7일 소모 칼로리</h3><div class="sub" style="margin:0 0 10px">합계 ${Math.round(tot)} kcal, 운동한 날 ${act}일, 하루 평균 ${Math.round(tot/7)} kcal</div><div class="chart">${days.map(d=>`<div class="col${d.t?' today':''}"><span class="n">${d.k?Math.round(d.k):''}</span><div class="bw"><i style="height:${d.k/mx*100}%"></i></div><span class="l">${d.l}</span></div>`).join('')}</div>`;
+}
+$('#hist').onclick=e=>{const b=e.target.closest('.del');if(!b)return;hist=hist.filter(h=>String(h.ts)!==b.dataset.ts);sv(KEY,hist);rh()};
+function show(n){tab=n;$('#v1').hidden=n!==1;$('#v2').hidden=n!==2;$('#savebar').hidden=n!==1;$('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2);window.scrollTo(0,0)}
+$('#t1').onclick=()=>show(1);$('#t2').onclick=()=>show(2);
+build();upd();rh();
+</script>
+</body>
+</html>
